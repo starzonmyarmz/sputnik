@@ -47,6 +47,8 @@ pub struct SputnikParams {
     pub rate: EnumParam<RateParam>,
     #[id = "crossover"]
     pub crossover: FloatParam,
+    #[id = "blend"]
+    pub blend: FloatParam,
     #[id = "stomp"]
     pub stomp: BoolParam,
 }
@@ -83,6 +85,7 @@ impl Default for SputnikParams {
             crush: percent("Crush", s.crush as f32),
             rate: EnumParam::new("Rate", RateParam::Sixteenth),
             crossover: hz("Crossover", s.crossover_hz as f32, 20.0, 400.0),
+            blend: percent("Blend", s.blend as f32),
             stomp: BoolParam::new("Stomp", true),
         }
     }
@@ -143,6 +146,7 @@ impl SputnikParams {
                 RateParam::SixteenthTriplet => Division::SixteenthTriplet,
             },
             crossover_hz: self.crossover.value() as f64,
+            blend: self.blend.value() as f64,
             stomp: self.stomp.value(),
         }
     }

@@ -4,6 +4,9 @@ What changed for people using Sputnik, newest first. Code-only work stays in the
 
 ## [Unreleased]
 
+### Added
+- A Blend knob beside Tone and Peak, to mix the fuzz in with your clean signal instead of all or nothing. It sits outside the presets, so stepping through them keeps your blend.
+
 ## [0.2.0] - 2026-11-25
 
 ### Added

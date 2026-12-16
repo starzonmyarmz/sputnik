@@ -50,6 +50,8 @@ pub struct Settings {
     pub division: Division,
     /// Below this the signal passes clean.
     pub crossover_hz: f64,
+    /// 0 to 1: how much of the effect is heard over the dry signal.
+    pub blend: f64,
     pub stomp: bool,
 }
 
@@ -68,6 +70,7 @@ impl Default for Settings {
             crush: 0.0,
             division: Division::Sixteenth,
             crossover_hz: 80.0,
+            blend: 1.0,
             stomp: true,
         }
     }
@@ -101,6 +104,9 @@ impl Smoothed {
 
     fn next(&mut self, a: f64) -> f64 {
         self.value += (self.target - self.value) * a;
+        if (self.target - self.value).abs() < 1e-12 {
+            self.value = self.target;
+        }
         self.value
     }
 
@@ -137,6 +143,7 @@ pub struct Engine {
     resonance: Smoothed,
     crossover: Smoothed,
     sputter: Smoothed,
+    blend: Smoothed,
     stomp: Smoothed,
 
     lo1: f64,
@@ -198,6 +205,7 @@ impl Engine {
             resonance: Smoothed::new(0.0),
             crossover: Smoothed::new(0.0),
             sputter: Smoothed::new(1.0),
+            blend: Smoothed::new(1.0),
             stomp: Smoothed::new(1.0),
             lo1: 0.0,
             lo2: 0.0,
@@ -246,6 +254,7 @@ impl Engine {
             &mut self.resonance,
             &mut self.crossover,
             &mut self.sputter,
+            &mut self.blend,
             &mut self.stomp,
         ] {
             p.snap();
@@ -287,6 +296,7 @@ impl Engine {
         self.resonance.target = s.resonance;
         self.crossover.target = 1.0 - (-2.0 * PI * s.crossover_hz.min(nyquist) / self.sample_rate).exp();
         self.sputter.target = if s.mode == Mode::Sputter { 1.0 } else { 0.0 };
+        self.blend.target = s.blend;
         self.stomp.target = if s.stomp { 1.0 } else { 0.0 };
         self.settings = s;
     }
@@ -322,7 +332,7 @@ impl Engine {
         let cutoff_log = self.cutoff_log.next(a);
         let resonance = self.resonance.next(a);
         let crossover = self.crossover.next(a);
-        let stomp = self.stomp.next(self.stomp_a);
+        let amount = self.stomp.next(self.stomp_a) * self.blend.next(a);
 
         let mono = (in_l + in_r) * 0.5;
         self.lo1 += (mono - self.lo1) * crossover;
@@ -374,7 +384,7 @@ impl Engine {
 
         let wet = (blocked * WET_GAIN + low) * self.chop * level;
         self.flush();
-        (lerp(in_l, wet, stomp), lerp(in_r, wet, stomp))
+        (lerp(in_l, wet, amount), lerp(in_r, wet, amount))
     }
 
     /// A zero-crossing tracker with no octave correction: chords, slides and
