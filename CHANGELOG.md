@@ -6,6 +6,7 @@ What changed for people using Sputnik, newest first. Code-only work stays in the
 
 ### Added
 - A Blend knob beside Tone and Peak, to mix the fuzz in with your clean signal instead of all or nothing. It sits outside the presets, so stepping through them keeps your blend.
+- Install it on macOS with Homebrew: `brew install --cask starzonmyarmz/tap/sputnik`, or every plugin at once with the `starzonmyarmz/tap/audio-plugins` cask. The cask clears the quarantine flag, so your DAW loads it without the Terminal step.
 
 ## [0.2.0] - 2026-11-25
 
