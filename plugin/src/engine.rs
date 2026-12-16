@@ -101,6 +101,9 @@ impl Smoothed {
 
     fn next(&mut self, a: f64) -> f64 {
         self.value += (self.target - self.value) * a;
+        if (self.target - self.value).abs() < 1e-12 {
+            self.value = self.target;
+        }
         self.value
     }
 
