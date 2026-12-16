@@ -470,6 +470,7 @@
     <div class="trims">
       <div class="control" data-knob="cutoff" data-label="Tone" style="--size: 30px"></div>
       <div class="control" data-knob="resonance" data-label="Peak" style="--size: 30px"></div>
+      <div class="control" data-knob="blend" style="--size: 30px"></div>
     </div>
     <div class="trims">
       <div class="control" data-knob="crush" style="--size: 30px"></div>
@@ -822,6 +823,7 @@
       { id: "crush", name: "Crush", steps: 0, default: 0, text: percent },
       { id: "rate", name: "Rate", steps: 4, default: 0.75, options: rates, text: (n) => rates[Math.round(n * 4)] },
       { id: "crossover", name: "Crossover", steps: 0, default: 0.63, text: hz(20, 400) },
+      { id: "blend", name: "Blend", steps: 0, default: 1, text: percent },
       { id: "stomp", name: "Stomp", steps: 1, default: 1, options: ["Off", "On"], text: (n) => n >= 0.5 ? "On" : "Off" },
     ];
     // The plugin's factory presets (presets.rs), as normalized values.

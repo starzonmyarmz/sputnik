@@ -19,6 +19,7 @@ const BASE: Settings = Settings {
     crush: 0.0,
     division: Division::Sixteenth,
     crossover_hz: 80.0,
+    blend: 1.0,
     stomp: true,
 };
 

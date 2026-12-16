@@ -18,6 +18,7 @@ Every plugin gets its own look, but they share an approach.
 - **Type with character.** Embed a display face for the wordmark (Futura-like Jost, pillowy Modak), never a system or "commercial" font, and centre it optically on its badge.
 - **Drawn, not vector-perfect.** Vary repeated elements (size, tilt, expression), and give outlines weight that swells on the shadow side, like inked comic art.
 - **A footswitch on effects.** Pedals and other effects get an on/off toggle (`stomp`, on by default). Off fades the effect out and passes the dry signal; a lamp or LED shows the state, and the art reacts (Ghosted's dial dims and its ghosts leave).
+- **A Blend on effects.** Effects get a Blend knob (`blend`, 100% by default) that mixes the effect in with the dry signal. Call it Blend in every plugin, and keep it out of presets.
 - **The version on the panel.** Print it small and quiet as part of the object, like a model number on a pedal's base plate or a serial plate on a radio's back (`v1.2.0`), so anyone can tell which build they're running. Local installs show `X.Y.Z-dev+<sha>`.
 - **Physical details behave physically.** Shadows stay put while a knob turns, pressed keys sink, lit things glow.
 
@@ -28,7 +29,7 @@ Settled with the user; keep to it.
 - **Object:** a 1957 mission control console. Cream enamel panel, black bakelite knobs with engraved labels, and a green phosphor CRT oscilloscope.
 - **Palette:** see Tokens. Green belongs to the CRT and red to the lamp only.
 - **Wordmark font:** Stardos Stencil Bold, cream on a riveted black bakelite badge. Only the SPUTNIK glyphs are embedded; re-subset from `ui/fonts/StardosStencil-Bold.ttf` if the wordmark's letters change. Labels are engraved small caps in Helvetica Neue.
-- **Controls:** Fuzz, Gate, Sag, Synth, Move, Level, in plain words (themed names were turned down). A two-position rotary selector, SPUTTER / SYNTH, above two rows of small trims: Tone and Peak (Cutoff and Resonance), then Crush, Rate and Low (Crossover). Every parameter has its own knob: nothing a real pedal couldn't do, so no XY pad or dragging on the screen. A centred metal `stomp` switch at the bottom, on by default, with a red lamp beside it.
+- **Controls:** Fuzz, Gate, Sag, Synth, Move, Level, in plain words (themed names were turned down). A two-position rotary selector, SPUTTER / SYNTH, above two rows of small trims: Tone, Peak (Cutoff and Resonance) and Blend, then Crush, Rate and Low (Crossover). Every parameter has its own knob: nothing a real pedal couldn't do, so no XY pad or dragging on the screen. A centred metal `stomp` switch at the bottom, on by default, with a red lamp beside it.
 - **Presets:** a small chrome-button stepper in the footer's left corner: two round buttons either side of a recessed bakelite window with the preset's name in engraved small caps, and an engraved PRESET label under it. It reads CUSTOM, dimmed, once any knob moves off a preset. Presets are factory-only, defined in `plugin/src/presets.rs`, and choosing one just sets the knobs.
 - **Version placement:** a small riveted, engraved ID plate in a bottom corner, `SPUTNIK-1  No. v1.0.0`.
 - **Art:** the CRT shows the real output as a triggered oscilloscope trace with phosphor persistence, flat in silence. Nothing else animates.

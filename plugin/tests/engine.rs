@@ -69,6 +69,23 @@ fn bypass_passes_input_through() {
 }
 
 #[test]
+fn no_blend_passes_input_through() {
+    let input = support::tone(110.0, 0.2, SR);
+    let out = render(&input, Settings { blend: 0.0, ..Settings::default() });
+    assert_eq!(out, input);
+}
+
+#[test]
+fn half_blend_sits_between_dry_and_wet() {
+    let input = support::tone(110.0, 0.2, SR);
+    let wet = render(&input, Settings::default());
+    let half = render(&input, Settings { blend: 0.5, ..Settings::default() });
+    for ((h, w), d) in half.iter().zip(&wet).zip(&input) {
+        assert!((h - (d + w) / 2.0).abs() < 1e-6);
+    }
+}
+
+#[test]
 fn stutter_chops_on_the_host_grid() {
     let input = support::tone(110.0, 1.0, SR);
     let settings = Settings { movement: 1.0, gate: 0.0, sag: 0.0, crossover_hz: 20.0, ..Settings::default() };
